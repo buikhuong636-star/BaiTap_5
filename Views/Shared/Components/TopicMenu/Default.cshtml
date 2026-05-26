@@ -1,0 +1,13 @@
+@model IEnumerable<BookManager.Models.Topic>
+
+<h4 class="mb-3">Chủ đề</h4>
+<ul class="list-unstyled ms-3">
+    @foreach (var item in Model)
+    {
+        <li class="mb-2">
+            <a href="#" class="text-decoration-none text-primary">
+                &bull; @item.Name (@item.Books.Count)
+            </a>
+        </li>
+    }
+</ul>

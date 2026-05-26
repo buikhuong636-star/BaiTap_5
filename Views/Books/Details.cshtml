@@ -1,0 +1,79 @@
+@model BookManager.Models.Book
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="card shadow-sm border-light">
+    <div class="card-body">
+        <h4 class="text-uppercase mb-4">THÔNG TIN CHI TIẾT SÁCH</h4>
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <img src="~/Content/ImageBooks/@(string.IsNullOrEmpty(Model.ImageCover) ? "default.png" : Model.ImageCover)" 
+                     class="img-fluid border p-2" alt="@Model.Title" 
+                     onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'" />
+            </div>
+            <div class="col-md-8">
+                <h4 class="mb-3">@Model.Title</h4>
+                
+                <div class="row mb-3 small">
+                    <div class="col-sm-6">
+                        <p class="mb-1">Nhà cung cấp: <strong>NXB Trẻ</strong></p>
+                        <p class="mb-1">Nhà xuất bản: <strong>NXB Trẻ</strong></p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-1">Tác giả: <strong>@Model.Author</strong></p>
+                        <p class="mb-1 text-warning">★★★★★ <span class="text-muted">(79 đánh giá)</span></p>
+                    </div>
+                </div>
+
+                <div class="mb-3 d-flex align-items-center">
+                    <h2 class="text-danger fw-bold mb-0 me-3">@Model.Price.ToString("N0") đ</h2>
+                    <span class="text-decoration-line-through text-muted me-2">80.000 đ</span>
+                    <span class="badge bg-danger">-23%</span>
+                </div>
+                
+                <div class="mb-4 small">
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Thời gian giao hàng</div>
+                        <div class="col-sm-9">Giao hàng đến <a href="#">Thay đổi</a></div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Chính sách đổi trả</div>
+                        <div class="col-sm-9">Đổi trả sản phẩm trong 30 ngày <a href="#">Xem thêm</a></div>
+                    </div>
+                    <div class="row mb-2 align-items-center">
+                        <div class="col-sm-3 text-muted">Số lượng:</div>
+                        <div class="col-sm-9 d-flex align-items-center">
+                            <button class="btn btn-outline-secondary btn-sm rounded-0 px-3">-</button>
+                            <input type="text" value="1" class="form-control form-control-sm text-center mx-1 rounded-0" style="width: 50px;" />
+                            <button class="btn btn-outline-secondary btn-sm rounded-0 px-3">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <button class="btn btn-outline-danger px-4 py-2 bg-white rounded-1 border-2 fw-bold text-danger">
+                        Thêm vào giỏ hàng
+                    </button>
+                    <button class="btn btn-danger px-5 py-2 rounded-1 fw-bold">
+                        Mua ngay
+                    </button>
+                </div>
+                
+                @if (!string.IsNullOrEmpty(Model.Description))
+                {
+                    <div class="mt-4 pt-4 border-top">
+                        <h5>Mô tả:</h5>
+                        <p>@Model.Description</p>
+                    </div>
+                }
+
+                <div class="mt-4 pt-3 border-top">
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Sửa</a>
+                    <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
